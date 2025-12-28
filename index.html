@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Money Supply Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .nav-links {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-link {
+            background: rgba(54, 246, 255, 0.1);
+            border: 1px solid rgba(54, 246, 255, 0.3);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .nav-link:hover {
+            background: rgba(54, 246, 255, 0.2);
+            border-color: var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="nav-links">
+        <a href="theoretical.html" class="nav-link">Theoretical Max →</a>
+    </div>
+    
+    <div class="container">
+        <header class="title-block">
+            <div class="live-indicator">
+                <span class="pulse-dot"></span>
+                <span class="live-text">LIVE FEED</span>
+            </div>
+            <h1 class="main-title">Live Money Supply Converter</h1>
+            <p class="subtitle">USD • Bitcoin • Ergo • Dogecoin</p>
+        </header>
+
+        <div class="cards-container">
+            <!-- USD Card -->
+            <div class="supply-card" data-asset="usd">
+                <div class="card-header">
+                    <div class="asset-info">
+                        <span class="asset-icon">$</span>
+                        <span class="asset-name">US Dollar <span class="ticker">(USD)</span></span>
+                    </div>
+                    <div class="last-update">Updated: <span id="usd-timestamp">--</span></div>
+                </div>
+                <div class="card-body">
+                    <div class="primary-value">
+                        <div class="value-label">Total in Circulation</div>
+                        <div class="value-number" id="usd-supply">-</div>
+                        <div class="value-unit">USD</div>
+                    </div>
+                    <div class="total-value">
+                        ≈ <span id="usd-value">-</span> USD
+                    </div>
+                </div>
+                <div class="conversion-strip">
+                    <div class="conversion-chip">
+                        <div class="chip-label">BTC</div>
+                        <div class="chip-value" id="usd-to-btc">-</div>
+                    </div>
+                    <div class="conversion-chip">
+                        <div class="chip-label">ERG</div>
+                        <div class="chip-value" id="usd-to-erg">-</div>
+                    </div>
+                    <div class="conversion-chip">
+                        <div class="chip-label">DOGE</div>
+                        <div class="chip-value" id="usd-to-doge">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bitcoin Card -->
+            <div class="supply-card" data-asset="btc">
+                <div class="card-header">
+                    <div class="asset-info">
+                        <span class="asset-icon">₿</span>
+                        <span class="asset-name">Bitcoin <span class="ticker">(BTC)</span></span>
+                    </div>
+                    <div class="last-update">Updated: <span id="btc-timestamp">--</span></div>
+                </div>
+                <div class="card-body">
+                    <div class="primary-value">
+                        <div class="value-label">Total in Circulation</div>
+                        <div class="value-number" id="btc-supply">-</div>
+                        <div class="value-unit">BTC</div>
+                    </div>
+                    <div class="total-value">
+                        ≈ <span id="btc-value">-</span> USD
+                    </div>
+                </div>
+                <div class="conversion-strip">
+                    <div class="conversion-chip">
+                        <div class="chip-label">USD</div>
+                        <div class="chip-value" id="btc-to-usd">-</div>
+                    </div>
+                    <div class="conversion-chip">
+                        <div class="chip-label">ERG</div>
+                        <div class="chip-value" id="btc-to-erg">-</div>
+                    </div>
+                    <div class="conversion-chip">
+                        <div class="chip-label">DOGE</div>
+                        <div class="chip-value" id="btc-to-doge">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ergo Card -->
+            <div class="supply-card" data-asset="erg">
+                <div class="card-header">
+                    <div class="asset-info">
+                        <span class="asset-icon">Ξ</span>
+                        <span class="asset-name">Ergo <span class="ticker">(ERG)</span></span>
+                    </div>
+                    <div class="last-update">Updated: <span id="erg-timestamp">--</span></div>
+                </div>
+                <div class="card-body">
+                    <div class="primary-value">
+                        <div class="value-label">Total in Circulation</div>
+                        <div class="value-number" id="erg-supply">-</div>
+                        <div class="value-unit">ERG</div>
+                    </div>
+                    <div class="total-value">
+                        ≈ <span id="erg-value">-</span> USD
+                    </div>
+                </div>
+                <div class="conversion-strip">
+                    <div class="conversion-chip">
+                        <div class="chip-label">USD</div>
+                        <div class="chip-value" id="erg-to-usd">-</div>
+                    </div>
+                    <div class="conversion-chip">
+                        <div class="chip-label">BTC</div>
+                        <div class="chip-value" id="erg-to-btc">-</div>
+                    </div>
+                    <div class="conversion-chip">
+                        <div class="chip-label">DOGE</div>
+                        <div class="chip-value" id="erg-to-doge">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dogecoin Card -->
+            <div class="supply-card" data-asset="doge">
+                <div class="card-header">
+                    <div class="asset-info">
+                        <span class="asset-icon">Ð</span>
+                        <span class="asset-name">Dogecoin <span class="ticker">(DOGE)</span></span>
+                    </div>
+                    <div class="last-update">Updated: <span id="doge-timestamp">--</span></div>
+                </div>
+                <div class="card-body">
+                    <div class="primary-value">
+                        <div class="value-label">Total in Circulation</div>
+                        <div class="value-number" id="doge-supply">-</div>
+                        <div class="value-unit">DOGE</div>
+                    </div>
+                    <div class="total-value">
+                        ≈ <span id="doge-value">-</span> USD
+                    </div>
+                </div>
+                <div class="conversion-strip">
+                    <div class="conversion-chip">
+                        <div class="chip-label">USD</div>
+                        <div class="chip-value" id="doge-to-usd">-</div>
+                    </div>
+                    <div class="conversion-chip">
+                        <div class="chip-label">BTC</div>
+                        <div class="chip-value" id="doge-to-btc">-</div>
+                    </div>
+                    <div class="conversion-chip">
+                        <div class="chip-label">ERG</div>
+                        <div class="chip-value" id="doge-to-erg">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loading">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Fetching live data...</div>
+        </div>
+
+        <div class="error-message" id="error">
+            <span class="error-icon">⚠</span>
+            <span class="error-text">Data temporarily unavailable. Retrying...</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
